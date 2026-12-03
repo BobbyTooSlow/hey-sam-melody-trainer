@@ -211,7 +211,7 @@ function showSessionStats(){
  const s=sessionStats,n=s.phrases,pct=x=>n?(100*x/n).toFixed(0)+'%':'—';
  const seconds=Math.max(0,Math.floor((Date.now()-s.started)/1000));
  const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
- $('statsBody').innerHTML=chordMode()?('<p><b>Chord progression complete</b></p><p>First attempt: '+pct(s.firstTry)+'</p><p>Play Again for a new melody over the same chords.</p>'):isSimon()?('<p><b>Phrases completed: '+simonPhrasesCompleted(simonBest)+'</b></p>'+simonScoresMarkup()):[
+ $('statsBody').innerHTML=chordMode()?('<p><b>'+(s.finished?'Correct! Melody mastered.':'Practice ended')+'</b></p><p>Attempts: '+s.attempts+'</p><p>Would you like a new melody over the same chords?</p>'):isSimon()?('<p><b>Phrases completed: '+simonPhrasesCompleted(simonBest)+'</b></p>'+simonScoresMarkup()):[
   'Avg attempts per phrase: <b>'+(n?(s.attempts/n).toFixed(1):'—')+'</b>',
   'Correct on 1st try: <b>'+pct(s.firstTry)+'</b>',
   'Duration: <b>'+duration+'</b>'
@@ -810,7 +810,7 @@ function completePhraseTurn(slot){
  const perfect=timelineNotes.length>0&&timelineNotes.every((n,i)=>timelineJudged[i]&&timelineVerdicts[i]==='ok');
  if(isSimon()){if(simonEnded)return;if(perfect){simonBest=phrase.length;autoAdvancePending=true;stopMelodyNow();playSuccessChime();$('status').textContent='Correct · '+simonBest+' notes! Adding one…';}else{finishSimonRun();}return;}
  if(phraseStats){phraseStats.attempts++;if(perfect){phraseStats.correct++;if(phraseStats.attempts===1)phraseStats.firstCorrect=true;if(phraseStats.attempts===2)phraseStats.secondTryCorrect=true;}}
- if(chordMode())return;
+ if(chordMode()){if(perfect){autoAdvancePending=true;stopMelodyNow();playSuccessChime();}return;}
  if($('advance').value==='auto1'||$('advance').value==='auto2'){
   if(perfect&&($('advance').value==='auto1'||phraseStats?.correct>=2)){
    autoAdvancePending=true;stopMelodyNow();playSuccessChime();
@@ -855,6 +855,7 @@ function nextPhrase(continuous=false){
  const alignedStart=continuous&&session&&ctx ? timelineStart+(timelineSlot+1)*transportSlotBeats()*beatSeconds() : null;
  completedKeyboardSlots.clear();
  if(!session)return;
+ if(chordMode()){stop(true);return;}
  if(!isSimon()){const limit=num('sessionLimit');if(limit>0&&sessionPhraseCount>=limit){endLimitedSession();return;}}
  sessionPhraseCount++;
  stopMelodyNow();melodyStopped=false;
@@ -900,7 +901,7 @@ function timelineClock(){
  const beat=elapsed>=0?((elapsed%transportSlotBeats())+transportSlotBeats())%transportSlotBeats():-1;
  if(slot!==timelineSlot && !(timelineSlot===slot+1 && (timelineSlot*transportSlotBeats()-elapsed)*bps<=SCORING_HALF_WINDOW*bps+0.001)){
   if(timelineSlot>=0)completePhraseTurn(timelineSlot);
-  if(chordMode()&&slot>=(activeMode==='repeat'?2:1)){if(sessionStats)sessionStats.finished=true;stop(true);return;}
+  if(chordMode()&&autoAdvancePending){if(sessionStats)sessionStats.finished=true;stop(true);return;}
   if(autoAdvancePending){nextPhrase(true);return;}
   timelineSlot=slot;resetTimeline();paintTimeline();
  }
@@ -948,7 +949,6 @@ function scheduler(){
   const inCount=beat<0;
   const slot=inCount?0:Math.floor(beat/transportSlotBeats());
   const slotBeat=inCount?0:((beat%transportSlotBeats())+transportSlotBeats())%transportSlotBeats();
-  if(chordMode()&&!inCount&&slot>=(activeMode==='repeat'?2:1))break;
   if(chordMode()&&!inCount)playTrainingChord(when,slotBeat);
   if(!inCount&&slotBeat===0){
    if(pendingMode){activeMode=isSimon()?'repeat':pendingMode;pendingMode=null;}
@@ -1313,7 +1313,7 @@ function tapDegree(degree){
   // the display clock, which must stay tied to the scheduled music.
   if(m.slot===timelineSlot+1){
    if(timelineSlot>=0)completePhraseTurn(timelineSlot);
-   if(autoAdvancePending)return;
+   if(autoAdvancePending){if(chordMode()){if(sessionStats)sessionStats.finished=true;stop(true);}return;}
    timelineSlot=m.slot;resetTimeline();paintTimeline();
   }else{showTapDiagnostic(raw+' · phrase transition');return;}
  }
