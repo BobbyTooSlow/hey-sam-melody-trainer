@@ -105,7 +105,7 @@
 #micSetting[hidden]{display:none!important}
 @media(max-width:380px){.degree-key{min-height:94px}}
 
-/* v4.9.25: Reserve the same timeline footprint in every Simon Says phase and round.
+/* v4.9.39: Reserve the same timeline footprint in every Simon Says phase and round.
    Countdown overlays unused timeline rows; it never participates in document flow. */
 .settings.session-active.simon-session #livePanel #timeline{
  height:198px;min-height:198px;max-height:198px;overflow-y:auto;overflow-x:hidden;
@@ -121,10 +121,18 @@
 #simonCountdownDigits{gap:6px!important}
 #simonCountdownDigits>div{padding:9px 0!important;border-radius:10px!important;font-size:clamp(25px,8vw,38px)!important}
 
-/* v4.9.25: Beat sound selector stays in the pre-session settings area. */
+/* v4.9.39: Compact setup rows and microphone/beat options. */
+.phrase-config-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.phrase-config-row label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.phrase-config-row select{font-size:clamp(10px,2.7vw,12px);padding-left:3px;padding-right:1px}
+#micBeatRow{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+#micBeatRow label{min-width:0}
+#micBeatRow select{width:100%}
+#micBeatRow #micSetting[hidden]{display:none!important}
+@media(max-width:380px){.phrase-config-row{gap:3px}.phrase-config-row label{font-size:9px}.phrase-config-row select{font-size:10px}}
 .beat-help{font-size:10px;color:#b9d0ce;line-height:1.35;align-self:center;padding:2px 4px}
 
-/* v4.9.25: Fixed-width, compact calibration modal. Diagnostics remain in the DOM for troubleshooting. */
+/* v4.9.39: Fixed-width, compact calibration modal. Diagnostics remain in the DOM for troubleshooting. */
 #calibrationDialog{box-sizing:border-box;width:min(420px,94vw);max-width:none!important;min-width:0;margin:auto;overflow:hidden;}
 #calibrationStatus,#calibrationReadings,#startupStage{display:none!important;}
 #calibrationDialog #calibrationTap{max-width:100%;}
@@ -138,25 +146,26 @@
 /* Imported notation: visible chord names above the unchanged timeline. */
 .import-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 0;border-bottom:1px solid #3b5056}.import-row button{margin:0}.import-row span{font-size:11px;color:#bfe9d8;flex:1;min-width:110px}.settings.session-active #importRow{display:none}#chordTrack[hidden]{display:none!important}#chordTrack{display:flex;gap:3px;min-height:20px;align-items:center;font-size:12px;color:#e7e5ad;font-weight:800}#chordTrack span{flex:1;text-align:left;border-left:2px solid #a0b9b9;padding-left:6px}
 .tnote.melody-current{background:#397d64!important;color:#ffffff!important;border:2px solid #b8ffd9!important;box-shadow:0 0 0 2px #72e6bb55}
-#chordDialog{width:min(420px,90vw);color:#e4f4ef;background:#203238;border:1px solid #698b88;border-radius:12px;padding:18px}#chordGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#chordGrid label{border:1px solid #698b88;padding:8px;border-radius:5px} .chord-bar-label{font-weight:bold;color:#e7e5ad;padding:3px 6px;font-size:12px}#chordSetup[hidden],#chordMix[hidden]{display:none!important}</style></head><body><main><section class="panel settings" id="settingsPanel" aria-label="Practice settings">
+
+/* v4.9.39: first-run practice choice and streamlined mode-specific settings */
+body.mode-unselected main{display:none}#modeLanding{position:fixed;inset:0;z-index:9999;background:#101b20;display:flex;align-items:center;justify-content:center;padding:20px}#modeLanding[hidden]{display:none!important}.choice-card{max-width:460px;width:100%;background:#1d2b31;border:1px solid #567078;border-radius:16px;padding:22px;text-align:center}.choice-card h2{font-size:23px;margin:0 0 20px}.choice-card button{display:block;width:100%;padding:18px 10px;font-size:17px;margin:10px 0}.choice-card p{font-size:12px}.mode-generated #importRow{display:none}.mode-imported #generatedSettingsOne,.mode-imported #generatedSettingsTwo,.mode-imported #beatSettingsRow,.mode-imported #sessionOptionsRow{display:none}.mode-imported #generatedSettingsThree{display:grid;grid-template-columns:minmax(0,1fr)}.mode-imported #generatedSettingsThree>label:not(:last-child){display:none}.mode-imported #importRow{display:flex}.mode-imported #instrument option[value="On-Screen Keyboard"]{display:none}.mode-imported #keyboardRow{display:none!important}#noteDisplay{min-width:0}
+#chordDialog{width:min(420px,90vw);color:#e4f4ef;background:#203238;border:1px solid #698b88;border-radius:12px;padding:18px}#chordGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#chordGrid label{border:1px solid #698b88;padding:8px;border-radius:5px} .chord-bar-label{font-weight:bold;color:#e7e5ad;padding:3px 6px;font-size:12px}#chordSetup[hidden],#chordMix[hidden]{display:none!important}
+.mode-chord #importRow,.mode-chord #generatedSettingsTwo,.mode-chord #generatedSettingsThree>label:not(:last-child),.mode-chord #generatedSettingsOne>label:nth-child(2){display:none}.mode-chord #generatedSettingsThree{grid-template-columns:1fr}.mode-imported #sessionOptionsRow,.mode-imported #beatSettingsRow{display:grid}.mode-imported #micSetting{display:block}.mode-imported #sessionOptionsRow>label:not(:first-child),.mode-chord #sessionOptionsRow>label:not(:first-child),.mode-imported #beatSettingsRow>label:last-child{display:none} #practiceRow[hidden]{display:none!important}
+</style></head><body class="mode-unselected"><div id="modeLanding" role="dialog" aria-modal="true" aria-labelledby="chooseTitle"><div class="choice-card"><h2 id="chooseTitle">What would you like to practice?</h2><button type="button" id="chooseGenerated">Random Phrases</button><button type="button" id="chooseChord">Melody Over Chords</button><button type="button" id="chooseImported">Upload your own melody</button><p>Choose a practice type to see only its settings.</p></div></div><main><section class="panel settings" id="settingsPanel" aria-label="Practice settings">
 <div class="settings-row header"><h1 class="brand"><img class="brand-art" src="./assets/KennyPickett02.PNG" alt="KENNY PICKETT?" /></h1><span class="instrument-selectors"><label>App Instrument<select id="appInstrument"><option value="guitar">Acoustic Guitar</option><option value="piano">Piano</option></select></label><label>User Instrument<select id="instrument"><option>Guitar</option><option>Mandolin</option><option>Mandola</option><option>Tenor Guitar CGDA</option><option>Tenor Guitar GDAE</option><option>Piano</option><option>On-Screen Keyboard</option></select></label></span></div>
-<div id="livePanel" hidden aria-live="off"><div class="live-head"><strong>Phrase Timeline</strong><span id="micstate">Starting microphone…</span></div><div class="timeline-options"><label>Display <select id="timelineNotation"><option value="degree">Scale Degrees</option><option value="letter">Note Letters</option></select></label><label>View <select id="timelineView"><option value="practice">Practice</option><option value="study">Study</option></select></label><span id="phraseCounter" aria-live="polite"><span class="current">1</span><span class="total"> of ∞</span></span></div><div id="simonCountdown" hidden aria-live="off" style="text-align:center"><div class="simon-count-title" style="font-size:15px;font-weight:800;letter-spacing:.08em;margin-bottom:9px;color:#d6f3e8">GET READY · YOUR TURN NEXT</div><div id="simonCountdownDigits" style="display:flex;justify-content:center;gap:9px"></div></div><div id="chordTrack" hidden aria-label="Chord progression"></div><div id="timeline" aria-label="Beat-aligned phrase timeline"></div><div id="tapDiagnostic" hidden aria-live="off" style="display:none;font-size:11px;color:#f6d77b;min-height:15px;text-align:left">Tap diagnostic: waiting</div><div id="timelineHint">Headphones recommended when listening is on.</div><div class="live-note" id="liveNote" style="display:none">—</div><div id="liveDetails" style="display:none">Play a single note on your instrument</div><div id="scoredNote" style="display:none;font-size:11px;color:#a8d6e3;min-height:14px">Timeline scored: —</div><div class="input-level" style="display:none" role="meter" aria-label="Microphone input level"><div class="input-level-fill" id="levelFill"></div></div><div id="levelText" style="display:none">Input level: —</div><div class="live-hint" id="liveHint" style="display:none">Last detected note stays visible; dim means no clear note is sounding.</div></div>
+<div id="livePanel" hidden aria-live="off"><div class="live-head"><strong>Phrase Timeline</strong><span id="micstate">Starting microphone…</span></div><div class="timeline-options"><span id="phraseCounter" aria-live="polite"><span class="current">1</span><span class="total"> of ∞</span></span></div><div id="simonCountdown" hidden aria-live="off" style="text-align:center"><div class="simon-count-title" style="font-size:15px;font-weight:800;letter-spacing:.08em;margin-bottom:9px;color:#d6f3e8">GET READY · YOUR TURN NEXT</div><div id="simonCountdownDigits" style="display:flex;justify-content:center;gap:9px"></div></div><div id="chordTrack" hidden aria-label="Chord progression"></div><div id="timeline" aria-label="Beat-aligned phrase timeline"></div><div id="tapDiagnostic" hidden aria-live="off" style="display:none;font-size:11px;color:#f6d77b;min-height:15px;text-align:left">Tap diagnostic: waiting</div><div id="timelineHint">Headphones recommended when listening is on.</div><div class="live-note" id="liveNote" style="display:none">—</div><div id="liveDetails" style="display:none">Play a single note on your instrument</div><div id="scoredNote" style="display:none;font-size:11px;color:#a8d6e3;min-height:14px">Timeline scored: —</div><div class="input-level" style="display:none" role="meter" aria-label="Microphone input level"><div class="input-level-fill" id="levelFill"></div></div><div id="levelText" style="display:none">Input level: —</div><div class="live-hint" id="liveHint" style="display:none">Last detected note stays visible; dim means no clear note is sounding.</div></div>
 <div class="settings-row"><label>Key<div class="key-pair"><select id="key"></select><select id="quality" aria-label="Major or minor"><option value="major">Major</option><option value="minor">Minor</option></select></div></label><label>Note Selection<select id="scale"><option value="major">Full Major Scale</option><option value="pent">Major Pentatonic Scale</option><option value="triad">Major Triad</option></select></label><div class="range-keep"><label>Range<select id="octaves"><option value="1">1 octave</option><option value="2">2 octaves</option></select></label><label class="keep-label">Keep<input id="lockOctave" type="checkbox" aria-label="Keep the same octave range throughout the session" title="Keep this octave range throughout the session"></label></div></div>
 <div class="settings-row"><label>Meter<select id="meter"><option value="4">4/4</option><option value="3">3/4</option></select></label><label>Rhythm<select id="rhythm"><option value="q">Quarter</option><option value="qh">Quarter / half</option><option value="eqh">8th / ¼ / ½</option></select></label><label>Melodic difficulty<select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="free">Unrestricted</option></select></label></div>
-<div class="settings-row"><label>Phrase notes<select id="count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="simon">Simon Says</option></select></label><label>Start note<select id="start"><option value="tonic">Tonic</option><option value="triad">Triad tone</option><option value="any">Any note</option></select></label><label>End note<select id="cadence"><option value="tonic">Tonic</option><option value="chord">Triad tone</option><option value="open">Anticipatory Notes</option><option value="any">Any note</option></select></label></div>
+<div class="settings-row phrase-config-row"><label>Phrase Length<select id="count"><option value="1">1 note</option><option value="2">2 notes</option><option value="3">3 notes</option><option value="4" selected>4 notes</option><option value="5">5 notes</option><option value="6">6 notes</option><option value="7">7 notes</option><option value="8">8 notes</option><option value="9">9 notes</option></select></label><label>Start Note<select id="start"><option value="tonic">Tonic</option><option value="triad">Triad tone</option><option value="any">Any note</option></select></label><label>End Note<select id="cadence"><option value="tonic">Tonic</option><option value="chord">Triad tone</option><option value="open">Anticipatory Notes</option><option value="any">Any note</option></select></label><label>Note Labelling<select id="timelineNotation"><option value="degree">Scale Degrees</option><option value="letter">Note Letters</option></select></label></div>
 </div>
-<div class="settings-row two"><label>Game Mode<select id="gameMode"><option value="normal">Melody Training</option><option value="chord">Chord Tone Training</option></select></label><button id="chordSetup" type="button" hidden>Chord Progression</button></div><div class="settings-row two"><label>Training Mode<select id="preSessionView"><option value="study">Study — show scale degrees</option><option value="practice">Test — hide scale degrees</option></select></label><div class="beat-help">Study shows the melody while the computer plays; Test keeps the notes hidden until scored.</div></div><div class="settings-row three"><label>Practice Style<select id="mode"><option value="loop">Play Along</option><option value="repeat">Listen and Repeat</option></select></label><label>Advancement<select id="advance"><option value="manual">Manual</option><option value="auto1">Auto 1X Correct</option><option value="auto2">Auto 2X Correct</option></select></label><label>Phrases / session<select id="sessionLimit"><option value="0">Unlimited</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option></select></label></div>
-<div class="mic-setting" id="micSetting"><label>Note Recognition <select id="recognition" aria-label="Note recognition sensitivity"><option value="precise">Precise</option><option value="balanced" selected>Balanced</option><option value="forgiving">Forgiving</option></select></label><label for="listen"><input type="checkbox" id="listen"> Listen to My Playing</label><span id="micSettingHint">Microphone Off</span></div>
+<div class="settings-row two" id="practiceRow"><label>Practice Style<select id="practiceStyle"><option value="repeat">Listen and Repeat</option><option value="progressive">Simon Says</option></select></label><button id="chordSetup" type="button" hidden>Chord Progression</button></div><div class="settings-row" id="sessionOptionsRow"><label>Show Notes<select id="noteDisplay"><option value="off">Always off</option><option value="user">Only while user plays</option><option value="both">While computer and user play</option></select></label><input type="hidden" id="mode" value="repeat"><label>Advancement<select id="advance"><option value="manual">Manual</option><option value="auto1">Auto 1X Correct</option><option value="auto2">Auto 2X Correct</option></select></label><label>Phrases / Session<select id="sessionLimit"><option value="0">Unlimited</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option></select></label></div>
 <div id="keyboardRow" hidden aria-label="On-screen scale degree keyboard"><div class="keyboard-keys"><button type="button" class="degree-key" data-degree="1" aria-label="Play scale degree 1">1</button><button type="button" class="degree-key" data-degree="2" aria-label="Play scale degree 2">2</button><button type="button" class="degree-key" data-degree="3" aria-label="Play scale degree 3">3</button><button type="button" class="degree-key" data-degree="4" aria-label="Play scale degree 4">4</button><button type="button" class="degree-key" data-degree="5" aria-label="Play scale degree 5">5</button><button type="button" class="degree-key" data-degree="6" aria-label="Play scale degree 6">6</button><button type="button" class="degree-key" data-degree="7" aria-label="Play scale degree 7">7</button><button type="button" class="degree-key" data-degree="8" aria-label="Play scale degree 8">8</button></div></div>
-<div class="settings-row two"><label>Beat sound<select id="beatSound"><option value="clicks">Clicks</option><option value="drums">Drums · acoustic rock</option></select></label><div class="beat-help">One steady acoustic groove throughout the session, with short lead-in fills. Warm-up calibration uses clicks.</div></div><div id="importRow" class="import-row"><button type="button" id="importMelody">Import Melody JSON</button><input type="file" id="melodyFile" accept=".json,application/json" hidden><button type="button" id="clearMelody" class="secondary" hidden>Clear import</button><span id="importLabel" aria-live="polite">No imported melody</span></div><div class="mix-row" id="sliderRow"><div class="mix-controls"><label class="vol-item" for="mastervol">Master<input id="mastervol" type="range" min="0" max="100" value="65"><output id="masterval">65</output></label><label class="vol-item divider-before" for="clickvol">Beat<input id="clickvol" type="range" min="0" max="100" value="65"><output id="clickval">65</output></label><label class="vol-item" id="chordMix" hidden>Chord<input id="chordvol" type="range" min="0" max="100" value="40"><output id="chordval">40</output></label><label class="vol-item" for="melvol">Melody<input id="melvol" type="range" min="0" max="100" value="30"><output id="melval">30</output></label><label class="vol-item divider-before" for="tempo">Tempo<input id="tempo" type="range" min="30" max="180" step="5" value="80"><output id="tempoval">80</output></label><div class="tempo-buttons"><button class="secondary" id="faster" type="button">Faster</button><button class="secondary" id="slower" type="button">Slower</button><button id="aboutVersion" type="button" aria-label="About KENNY PICKETT version 4.9.23">v4.9.25</button></div></div>
-</section><section class="panel"><div class="controls"><button id="startbtn" class="start-button">Start Session</button><button class="secondary stop-button stop-all" id="stopall">End Session</button><button class="secondary pause-button" id="pausebtn">Pause Session</button><button class="secondary next-button" id="next">Next <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 10 7-10 7V5Z"/><path d="M18 5v14"/></svg></button></div><p id="status">Ready</p><div id="phrase-wrap"><div id="notes" aria-live="polite"></div><button id="reveal" type="button">Show Phrase</button></div></section></main><dialog id="calibrationDialog" aria-labelledby="calibrationTitle" style="max-width:min(94vw,420px);border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:22px;text-align:center"><h2 id="calibrationTitle">Get in the groove</h2><p id="calibrationInstructions">Tap on the beat until the 👍 appears</p><p id="calibrationStatus" aria-live="polite">Getting ready…</p><button id="calibrationTap" type="button" style="display:block;width:168px;height:168px;border-radius:50%;margin:18px auto;background:#d92632;color:white;font-size:29px;font-weight:900;border:5px solid #ff9097;box-shadow:0 5px 18px #0007;touch-action:manipulation">Tap Me</button><div id="calibrationMicFeedback" hidden><span id="calibrationMicLight" aria-hidden="true"></span><div id="calibrationMicMeter"><div id="calibrationMicBar"></div></div><div id="calibrationMicText" aria-live="polite">Waiting for microphone…</div></div><p id="calibrationReadings" aria-live="polite" style="font-size:13px;line-height:1.5;min-height:2em"></p><p id="startupStage" aria-live="polite" style="font-size:12px;color:#d5e7e7;white-space:pre-wrap;line-height:1.5;text-align:left">Preparing…</p></dialog><dialog id="aboutDialog" aria-labelledby="aboutTitle" style="max-width:min(94vw,460px);max-height:80vh;overflow:auto;border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:20px;box-shadow:0 12px 60px #0009"><h2 id="aboutTitle" style="margin-top:0">KENNY PICKETT? · v4.9.25</h2><p style="color:#c6d5d6;line-height:1.6">Browser prototype v4.9.25. Imports melody JSON v1 with chord accompaniment and Listen and Repeat. Optional sampled acoustic drum groove and drummer fills, synchronized to the existing beat clock.  Beat-aligned phrase timeline with one-shot pitch feedback. Adaptive background-noise calibration with dBFS and pitch-confidence feedback. Phrase range follows the selected user instrument. Microphone is optional and off by default. Uses Meta Open Sound CC0 steel-string guitar samples when available, with a synthesized fallback. 37 guitar and 57 piano samples are bundled for offline use; headphones recommended with microphone listening. If silent, check iPhone Silent Mode. Voice command Next is available in supported browsers. Automatic advancement requires microphone listening or the on-screen keyboard. Auto 1X advances after one correct performance; Auto 2X advances after two correct performances total.</p><button id="closeAbout" type="button" style="width:100%;margin-top:15px;padding:12px">Close</button></dialog><dialog id="statsDialog" aria-labelledby="statsTitle" style="max-width:min(94vw,430px);border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:22px;box-shadow:0 12px 60px #0009"><h2 id="statsTitle" style="margin-top:0">Session Summary</h2><div id="statsBody" style="line-height:1.9"></div><button id="playAgain" type="button" style="width:100%;margin-top:15px;padding:14px;background:#36ad91;color:#092c2a;font-weight:800">Play Again</button><button id="closeStats" type="button" style="width:100%;margin-top:8px;padding:12px">Close</button></dialog><dialog id="chordDialog"><h2>Chord Tone Training</h2><label>Measures <select id="chordBars"><option>2</option><option>3</option><option selected>4</option></select></label><div id="chordGrid"></div><label>First note of each measure <select id="chordFirst"><option value="any">Any chord tone</option><option value="root">Chord root</option><option value="nearest">Nearest chord tone</option></select></label><p><label><input type="checkbox" id="chordShow" checked> Show available chord tones</label></p><button id="chordSave" type="button">Save Progression</button></dialog><script>
+<div class="settings-row two" id="micBeatRow"><label id="micSetting">Mic Pitch Precision<select id="recognition" aria-label="Mic Pitch Precision"><option value="precise">Tight</option><option value="balanced" selected>Medium</option><option value="forgiving">Forgiving</option></select></label><label>Beat Sound<select id="beatSound"><option value="clicks">Clicks</option><option value="drums">Drums · acoustic rock</option></select></label></div><div id="importRow" class="import-row"><button type="button" id="importMelody">Import Melody JSON</button><input type="file" id="melodyFile" accept=".json,application/json" hidden><button type="button" id="clearMelody" class="secondary" hidden>Clear import</button><span id="importLabel" aria-live="polite">No imported melody</span></div><div class="mix-row" id="sliderRow"><div class="mix-controls"><label class="vol-item" for="mastervol">Master<input id="mastervol" type="range" min="0" max="100" value="65"><output id="masterval">65</output></label><label class="vol-item divider-before" for="clickvol">Beat<input id="clickvol" type="range" min="0" max="100" value="65"><output id="clickval">65</output></label><label class="vol-item" id="chordMix" hidden>Chord<input id="chordvol" type="range" min="0" max="100" value="40"><output id="chordval">40</output></label><label class="vol-item" for="melvol">Melody<input id="melvol" type="range" min="0" max="100" value="30"><output id="melval">30</output></label><label class="vol-item divider-before" for="tempo">Tempo<input id="tempo" type="range" min="30" max="130" step="5" value="80"><output id="tempoval">80</output></label><div class="tempo-buttons"><button class="secondary" id="faster" type="button">Faster</button><button class="secondary" id="slower" type="button">Slower</button><button id="aboutVersion" type="button" aria-label="About KENNY PICKETT version 4.9.39">v4.9.39</button></div></div>
+</section><section class="panel"><div class="controls"><button id="startbtn" class="start-button">Start Session</button><button class="secondary stop-button stop-all" id="stopall">End Session</button><button class="secondary pause-button" id="pausebtn">Pause Session</button><button class="secondary next-button" id="next">Next <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 10 7-10 7V5Z"/><path d="M18 5v14"/></svg></button></div><p id="status">Ready</p><div id="phrase-wrap"><div id="notes" aria-live="polite"></div><button id="reveal" type="button">Show Phrase</button></div></section></main><dialog id="calibrationDialog" aria-labelledby="calibrationTitle" style="max-width:min(94vw,420px);border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:22px;text-align:center"><h2 id="calibrationTitle">Get in the groove</h2><p id="calibrationInstructions">Tap on the beat until the 👍 appears</p><p id="calibrationStatus" aria-live="polite">Getting ready…</p><button id="calibrationTap" type="button" style="display:block;width:168px;height:168px;border-radius:50%;margin:18px auto;background:#d92632;color:white;font-size:29px;font-weight:900;border:5px solid #ff9097;box-shadow:0 5px 18px #0007;touch-action:manipulation">Tap Me</button><div id="calibrationMicFeedback" hidden><span id="calibrationMicLight" aria-hidden="true"></span><div id="calibrationMicMeter"><div id="calibrationMicBar"></div></div><div id="calibrationMicText" aria-live="polite">Waiting for microphone…</div></div><p id="calibrationReadings" aria-live="polite" style="font-size:13px;line-height:1.5;min-height:2em"></p><p id="startupStage" aria-live="polite" style="font-size:12px;color:#d5e7e7;white-space:pre-wrap;line-height:1.5;text-align:left">Preparing…</p></dialog><dialog id="aboutDialog" aria-labelledby="aboutTitle" style="max-width:min(94vw,460px);max-height:80vh;overflow:auto;border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:20px;box-shadow:0 12px 60px #0009"><h2 id="aboutTitle" style="margin-top:0">KENNY PICKETT? · v4.9.39</h2><p style="color:#c6d5d6;line-height:1.6">Browser prototype v4.9.39. Imports melody JSON v1 with chord accompaniment and Listen and Repeat. Optional sampled acoustic drum groove and drummer fills, synchronized to the existing beat clock.  Beat-aligned phrase timeline with one-shot pitch feedback. Adaptive background-noise calibration with dBFS and pitch-confidence feedback. Phrase range follows the selected user instrument. Microphone input starts automatically for physical instruments and stays off for the on-screen keyboard. Uses Meta Open Sound CC0 steel-string guitar samples when available, with a synthesized fallback. 37 guitar and 57 piano samples are bundled for offline use; headphones recommended with microphone listening. If silent, check iPhone Silent Mode. Voice command Next is available in supported browsers. Automatic advancement requires microphone listening or the on-screen keyboard. Auto 1X advances after one correct performance; Auto 2X advances after two correct performances total.</p><button id="closeAbout" type="button" style="width:100%;margin-top:15px;padding:12px">Close</button></dialog><dialog id="statsDialog" aria-labelledby="statsTitle" style="max-width:min(94vw,430px);border:1px solid #5c9e9c;border-radius:14px;background:#1b3035;color:#f1f8f8;padding:22px;box-shadow:0 12px 60px #0009"><h2 id="statsTitle" style="margin-top:0">Session Summary</h2><div id="statsBody" style="line-height:1.9"></div><button id="playAgain" type="button" style="width:100%;margin-top:15px;padding:14px;background:#36ad91;color:#092c2a;font-weight:800">Play Again</button><button id="closeStats" type="button" style="width:100%;margin-top:8px;padding:12px">Close</button></dialog><dialog id="chordDialog"><h2>Melody Over Chords</h2><label>Measures <select id="chordBars"><option>2</option><option>3</option><option selected>4</option></select></label><div id="chordGrid"></div><label>First note of each measure <select id="chordFirst"><option value="any">Any chord tone</option><option value="root">Chord root</option><option value="nearest">Nearest chord tone</option></select></label><p><label><input type="checkbox" id="chordShow" checked> Show available chord tones</label></p><button id="chordSave" type="button">Save Progression</button></dialog><script>
 const $=id=>document.getElementById(id), keys=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'], names=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B']; keys.forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k;$('key').append(o)});{const o=document.createElement('option');o.value='Random';o.textContent='Random';$('key').append(o);}$('key').value='G';
 const SETTINGS_KEY='hey-sam-settings-v1';
-const settingIds=['gameMode','chordvol','appInstrument','instrument','key','quality','scale','octaves','lockOctave','meter','rhythm','difficulty','count','start','cadence','mastervol','clickvol','melvol','tempo','beatSound','mode','advance','sessionLimit','listen','timelineNotation','timelineView','preSessionView'];
-try{const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');for(const id of settingIds){if(id==='listen'||id==='lockOctave'){if(saved[id]!==undefined)$(id).checked=saved[id]===true||saved[id]==='true';continue;}if(saved[id]!==undefined&&Array.from($(id).options||[]).some(o=>o.value===String(saved[id]))||saved[id]!==undefined&&$(id).type==='range'&&Number.isFinite(Number(saved[id]))){$(id).value=id==='mode'?({'alternate':'repeat','once':'repeat'}[saved[id]]||String(saved[id])):String(saved[id]);}}}catch(e){console.warn('Could not restore settings',e)}
-$('timelineView').value=$('preSessionView').value;
-$('preSessionView').addEventListener('change',()=>{$('timelineView').value=$('preSessionView').value;paintTimeline();saveSettings();});
-$('timelineView').addEventListener('change',()=>{$('preSessionView').value=$('timelineView').value;saveSettings();});
+const settingIds=['chordvol','recognition','appInstrument','instrument','key','quality','scale','octaves','lockOctave','meter','rhythm','difficulty','count','start','cadence','mastervol','clickvol','melvol','tempo','beatSound','mode','advance','sessionLimit','timelineNotation','noteDisplay'];
+try{const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');for(const id of settingIds){if(id==='lockOctave'){if(saved[id]!==undefined)$(id).checked=saved[id]===true||saved[id]==='true';continue;}if(saved[id]!==undefined&&Array.from($(id).options||[]).some(o=>o.value===String(saved[id]))||saved[id]!==undefined&&$(id).type==='range'&&Number.isFinite(Number(saved[id]))){$(id).value=id==='mode'?({'alternate':'repeat','once':'repeat'}[saved[id]]||String(saved[id])):String(saved[id]);}}}catch(e){console.warn('Could not restore settings',e)}
 function updateNoteSelection(){
  const minor=$('quality').value==='minor';
  const labels=minor?['Full Minor Scale','Minor Pentatonic Scale','Minor Triad']:['Full Major Scale','Major Pentatonic Scale','Major Triad'];
@@ -178,16 +187,21 @@ function updateKeyboardEligibleKeys(){
 $('quality').addEventListener('change',()=>{updateNoteSelection();saveSettings()});
 $('scale').addEventListener('change',()=>{updateNoteSelection();saveSettings()});
 updateNoteSelection();
-function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(Object.fromEntries(settingIds.map(id=>[id,(id==='listen'||id==='lockOctave')?$(id).checked:$(id).value]))))}catch(e){console.warn('Could not save settings',e)}}
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(Object.fromEntries(settingIds.map(id=>[id,(id==='lockOctave')?$(id).checked:$(id).value]))))}catch(e){console.warn('Could not save settings',e)}}
 for(const id of settingIds){$(id).addEventListener('input',saveSettings);$(id).addEventListener('change',saveSettings)}
-function updateMicHint(){$('micSettingHint').textContent=$('listen').checked?'Microphone Active':'Microphone Off'}$('listen').addEventListener('change',updateMicHint);updateMicHint();
+function updateMicHint(){}updateMicHint();
 
 let phraseTonicBase=null,activePhraseKey='G';
 function phraseRoot(){return keys.indexOf(activePhraseKey);}
 let recentPhraseResults=[],autoAdvancePending=false,keyboardTurnCompleted=false,completedKeyboardSlots=new Set();
 let sessionStats=null,phraseStats=null,voiceRecognition=null,voiceRestart=false;
 let simonSequence=[],simonBest=0,simonEnded=false,simonRunId=null;
-const isSimon=()=>!chordMode()&&$('count').value==='simon';
+const isSimon=()=>!chordMode()&&!document.body.classList.contains('mode-imported')&&$('practiceStyle').value==='progressive';
+const sequential=()=>!isSimon()&&$('practiceStyle').value==='progressive';
+let fullMelody=[],fullBeats=0;
+function masteryMode(){return chordMode()||sequential();}
+function prefixMelody(n){phrase=fullMelody.slice(0,n).map(x=>({...x}));phraseBeats=fullBeats;renderNotes(phraseTonicBase);buildTimeline();}
+
 const SIMON_SCORES_KEY='kenny-pickett-simon-scores-v1';
 function scoreId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
 function simonScores(){try{const x=JSON.parse(localStorage.getItem(SIMON_SCORES_KEY)||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}}
@@ -201,7 +215,7 @@ function finishSimonRun(){if(simonEnded)return;simonEnded=true;if(sessionStats){
 const SCORES_KEY="kenny-pickett-top-scores-v1";
 function scoreBucket(){return String(sessionStats?.noteCount??num("count"));}
 function readScores(){try{const v=JSON.parse(localStorage.getItem(SCORES_KEY)||"{}");return v&&typeof v==="object"?v:{};}catch(e){return {};}}
-function saveSessionScore(){if(isSimon()||chordMode())return;if(!sessionStats||sessionStats.saved||sessionStats.phrases<1||!sessionStats.finished)return;const s=sessionStats,average=s.attempts/s.phrases;if(!Number.isFinite(average))return;const all=readScores(),key=String(s.noteCount),entries=Array.isArray(all[key])?all[key]:[];const id=scoreId();s.latestScoreId=id;entries.push({id,avg:average,date:new Date().toISOString().slice(0,10),phrases:s.phrases});entries.sort((a,b)=>a.avg-b.avg||b.phrases-a.phrases||b.date.localeCompare(a.date));all[key]=entries.slice(0,10);try{localStorage.setItem(SCORES_KEY,JSON.stringify(all));}catch(e){console.warn("Could not save scores",e);}s.saved=true;}
+function saveSessionScore(){if(isSimon()||masteryMode())return;if(!sessionStats||sessionStats.saved||sessionStats.phrases<1||!sessionStats.finished)return;const s=sessionStats,average=s.attempts/s.phrases;if(!Number.isFinite(average))return;const all=readScores(),key=String(s.noteCount),entries=Array.isArray(all[key])?all[key]:[];const id=scoreId();s.latestScoreId=id;entries.push({id,avg:average,date:new Date().toISOString().slice(0,10),phrases:s.phrases});entries.sort((a,b)=>a.avg-b.avg||b.phrases-a.phrases||b.date.localeCompare(a.date));all[key]=entries.slice(0,10);try{localStorage.setItem(SCORES_KEY,JSON.stringify(all));}catch(e){console.warn("Could not save scores",e);}s.saved=true;}
 function scoresMarkup(){const all=readScores(),entries=Array.isArray(all[scoreBucket()])?all[scoreBucket()]:[];const rows=entries.map((r,i)=>"<tr"+(r.id&&r.id===sessionStats?.latestScoreId?" style=\"background:#365b45;color:#eaffdc;font-weight:900;outline:2px solid #b6f9a1\"":"")+"><td style=\"padding:3px 10px 3px 0\">"+(i+1)+".</td><td style=\"padding:3px 10px\">"+Number(r.avg).toFixed(2)+"</td><td style=\"padding:3px 0\">"+String(r.date)+"</td></tr>").join("");return "<h3 style=\"margin:18px 0 6px\">Top Ten · "+scoreBucket()+" notes per phrase</h3><p style=\"margin:0 0 8px;font-size:12px;color:#b7c9ca\">Lowest average attempts per phrase ranks first. Saved on this device.</p>"+(entries.length?"<table style=\"width:100%;text-align:left\"><thead><tr><th>#</th><th>Attempts</th><th>Date</th></tr></thead><tbody>"+rows+"</tbody></table>":"<p>No scores recorded yet.</p>");}
 let sessionPhraseCount=0, sessionStartDelay=null, sessionEndDelay=null, melodySources=new Set();
 function newPhraseStats(){phraseStats={attempts:0,correct:0,firstCorrect:false,secondTryCorrect:false};}
@@ -211,7 +225,7 @@ function showSessionStats(){
  const s=sessionStats,n=s.phrases,pct=x=>n?(100*x/n).toFixed(0)+'%':'—';
  const seconds=Math.max(0,Math.floor((Date.now()-s.started)/1000));
  const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
- $('statsBody').innerHTML=chordMode()?('<p><b>'+(s.finished?'Correct! Melody mastered.':'Practice ended')+'</b></p><p>Attempts: '+s.attempts+'</p><p>Would you like a new melody over the same chords?</p>'):isSimon()?('<p><b>Phrases completed: '+simonPhrasesCompleted(simonBest)+'</b></p>'+simonScoresMarkup()):[
+ $('statsBody').innerHTML=masteryMode()?('<p><b>'+(s.finished?'Correct! Melody mastered.':'Practice ended')+'</b></p><p>Attempts: '+s.attempts+'</p>'):isSimon()?('<p><b>Phrases completed: '+simonPhrasesCompleted(simonBest)+'</b></p>'+simonScoresMarkup()):[
   'Avg attempts per phrase: <b>'+(n?(s.attempts/n).toFixed(1):'—')+'</b>',
   'Correct on 1st try: <b>'+pct(s.firstTry)+'</b>',
   'Duration: <b>'+duration+'</b>'
@@ -219,9 +233,9 @@ function showSessionStats(){
  const d=$('statsDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
 }
 function stopVoice(){voiceRestart=false;if(voiceRecognition){const r=voiceRecognition;voiceRecognition=null;try{r.abort();}catch(e){}}}
-function startVoice(){stopVoice();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!session||!$('listen').checked)return;try{const r=new SR();voiceRecognition=r;voiceRestart=true;r.lang='en-US';r.continuous=true;r.interimResults=false;r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;const words=e.results[i][0].transcript.trim().toLowerCase().replace(/[^a-z ]/g,'');if(/\bnext\b/.test(words)&&session&&!paused){nextPhrase();break;}}};r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceRestart=false;$('status').textContent='Voice command unavailable; Next button still works';}};r.onend=()=>{if(voiceRestart&&voiceRecognition===r&&session&&!paused){try{r.start()}catch(e){}}};r.start();}catch(e){voiceRecognition=null;}}
+function startVoice(){stopVoice();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!session||isKeyboard())return;try{const r=new SR();voiceRecognition=r;voiceRestart=true;r.lang='en-US';r.continuous=true;r.interimResults=false;r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;const words=e.results[i][0].transcript.trim().toLowerCase().replace(/[^a-z ]/g,'');if(/\bnext\b/.test(words)&&session&&!paused){nextPhrase();break;}}};r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceRestart=false;$('status').textContent='Voice command unavailable; Next button still works';}};r.onend=()=>{if(voiceRestart&&voiceRecognition===r&&session&&!paused){try{r.start()}catch(e){}}};r.start();}catch(e){voiceRecognition=null;}}
 
-let lastScoringNote=-1,timelineStart=0,timelineSlot=-1,timelineCells=[],timelineNotes=[],timelineVerdicts=[],timelineJudged=[],timelineEnabled=false;
+let lastScoringNote=-1,timelineStart=0,timelineSlot=-1,timelineCells=[],timelineNotes=[],timelineVerdicts=[],timelinePlayed=[],timelineJudged=[],timelineEnabled=false;
 // Keyboard tap feedback timer; declared before session reset or keyboard input can access it.
 let keyboardTapFlashTimer=null;
 // Retain recent keyboard diagnostics; this function is also called during phrase preparation.
@@ -365,7 +379,7 @@ let sessionBase=null;
 const sessionPhraseHistory=new Set();
 function phraseSignature(notes,base){return activePhraseKey+'|'+notes.map(n=>(n.midi-base)+':'+n.beats).join('|');}
 
-// v4.9.25: Import a user-owned melody JSON; no audio or file data is uploaded.
+// v4.9.39: Import a user-owned melody JSON; no audio or file data is uploaded.
 let importedMelody=null;
 function importedMode(){return !!importedMelody&&!chordMode();}
 function parseImportedPitch(p){
@@ -378,7 +392,7 @@ function validateImportedMelody(x){
  if(!x||x.format!=='kenny-pickett-melody'||x.formatVersion!==1)throw Error('Not a KENNY PICKETT? melody format v1 file');
  const meter=x.meter?.numerator;
  if(![3,4].includes(meter)||x.meter.denominator!==4)throw Error('Only 3/4 and 4/4 are supported');
- if(!Number.isFinite(x.tempoBpm)||x.tempoBpm<30||x.tempoBpm>180)throw Error('Tempo must be 30–180 BPM for this version');
+ if(!Number.isFinite(x.tempoBpm)||x.tempoBpm<30||x.tempoBpm>130)throw Error('Tempo must be 30–130 BPM for this version');
  if(!Array.isArray(x.notes)||!x.notes.length||x.notes.length>300)throw Error('Expected 1–300 melody notes');
  if(!Array.isArray(x.chords)||!x.chords.length||x.chords.length>100)throw Error('At least one chord is required');
  const notes=x.notes.map(n=>({midi:parseImportedPitch(n.pitch),start:Number(n.beat),beats:Number(n.durationBeats),tab:n.tab||null}));
@@ -399,7 +413,7 @@ function chordPitches(symbol){
  const root=(pcs[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12,tail=m[3].split('/')[0];
  let triad=tail.startsWith('dim')?[0,3,6]:tail.startsWith('aug')?[0,4,8]:tail.startsWith('sus2')?[0,2,7]:tail.startsWith('sus4')?[0,5,7]:tail.startsWith('m')&&!tail.startsWith('maj')?[0,3,7]:[0,4,7];
  const bassSlash=symbol.split('/')[1],bass=bassSlash?((pcs[bassSlash[0]]+(bassSlash[1]==='#'?1:bassSlash[1]==='b'?-1:0)+12)%12):root;
- return {bass:36+bass, fifth:36+((root+7)%12),chord:triad.map(d=>48+((root+d)%12))};
+ return {bass:36+bass, fifth:36+((root+7)%12),chord:triad.map(d=>48+root+d)};
 }
 function accompanimentTone(midi,when,beatDuration,vol){
  // Dedicated envelope: retain the natural sampled attack, then gently fade
@@ -424,8 +438,8 @@ function playAccompaniment(when,slotBeat){
  if(level<=0)return;
  // Sustain accompaniment almost to the following beat, then fade naturally.
  // The staggered strum keeps the last string inside the same beat.
- if(barBeat===0||meter===4&&barBeat===2){accompanimentTone(c[barBeat===0?'bass':'fifth'],when,beatSeconds(),.20*level);}
- else c.chord.forEach((m,i)=>accompanimentTone(m,when+i*.014,beatSeconds()-i*.014,.055*level));
+ if(barBeat===0||meter===4&&barBeat===2){accompanimentTone(c[barBeat===0?'bass':'fifth'],when,beatSeconds(),.24*level);}
+ else c.chord.forEach((m,i)=>accompanimentTone(m,when+i*.021,beatSeconds()-i*.021,.125*level));
 }
 function showImportedChords(){const el=$('chordTrack');el.hidden=!importedMode();el.replaceChildren();if(!importedMode())return;
  for(let b=0;b<importedMelody.total;b+=importedMelody.meter){const s=document.createElement('span');const within=importedMelody.chords.filter(c=>c.beat>=b&&c.beat<b+importedMelody.meter);s.textContent=within.length?within.map(c=>(c.beat>b?'beat '+(c.beat-b+1)+': ':'')+c.symbol).join(' · '):chordAt(b).symbol;el.append(s);}}
@@ -444,7 +458,7 @@ function makeImportedPhrase(){
  activePhraseKey=importedMelody.key?.tonic||'C';if(!keys.includes(activePhraseKey))activePhraseKey='C';
  phraseTonicBase=60+keys.indexOf(activePhraseKey);renderNotes(phraseTonicBase);buildTimeline();showImportedChords();
 }
-function chordMode(){return $('gameMode').value==='chord';}
+function chordMode(){return document.body.classList.contains('mode-chord');}
 function chordScale(){return $('quality').value==='minor'?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];}
 function chordRomans(){return $('quality').value==='minor'?['i',null,'III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi',null];}
 function chordDegrees(c){return [c,(c+2)%7,(c+4)%7];}
@@ -581,7 +595,19 @@ async function loadMetaNote(midi){
  })();
  metaRequests.set(key,promise);return promise;
 }
+function preloadAccompanimentSamples(){
+ if(!ctx||!importedMode())return;
+ // Load the actual chord and bass samples, not just the melody notes.
+ const pitches=new Set();
+ for(const chord of importedMelody.chords){
+  const voicing=chordPitches(chord.symbol);
+  pitches.add(voicing.bass);pitches.add(voicing.fifth);
+  voicing.chord.forEach(p=>pitches.add(p));
+ }
+ for(const midi of pitches)void loadMetaNote(midi);
+}
 function preloadPhraseSamples(){
+ preloadAccompanimentSamples();
  if(isKeyboard())for(let d=1;d<=8;d++)void loadKeyboardPiano(keyboardMidi(d));
  if(!ctx||!phrase.length)return;
  const unique=[...new Set([...phrase.map(n=>n.midi),...(chordMode()?chordProgression().flatMap(chordVoicing):[])])];
@@ -672,7 +698,7 @@ function click(when,accent){
  gain.gain.value=num('clickvol')/100*1.35;
  src.connect(gain).connect(master);src.start(when);
 }
-// v4.9.25: Sampled acoustic drum kit. Every beat uses the same measure-locked
+// v4.9.39: Sampled acoustic drum kit. Every beat uses the same measure-locked
 // pattern for the entire session; only brief lead-in fills add extra hits.
 // Samples are loaded into AudioBuffers once and scheduled on the existing clock.
 const DRUM_FILES={kick:'kick.mp3',snare:'snare.mp3',hat:'hat.mp3',hatOpen:'hatOpen.mp3',tomHigh:'tomHigh.mp3',tomLow:'tomLow.mp3',crash:'crash.mp3'};
@@ -764,7 +790,7 @@ function layoutTimeline(){
   });
  });
 }
-function resetTimeline(){keyboardTurnCompleted=false;lastScoringNote=-1;timelineVerdicts=phrase.map(()=>null);timelineJudged=phrase.map(()=>false);noteCandidates=[];lastScoredText='—';updateScoredDiagnostic();paintTimeline();}
+function resetTimeline(){keyboardTurnCompleted=false;lastScoringNote=-1;timelineVerdicts=phrase.map(()=>null);timelinePlayed=phrase.map(()=>null);timelineJudged=phrase.map(()=>false);noteCandidates=[];lastScoredText='—';updateScoredDiagnostic();paintTimeline();}
 let noteCandidates=[],lastScoredText='—';
 function updateScoredDiagnostic(){const el=$('scoredNote');if(el)el.textContent='Timeline scored: '+lastScoredText;}
 function pitchName(m){return noteNames[(m%12+12)%12]+(Math.floor(m/12)-1);}
@@ -779,7 +805,7 @@ function resolveCandidate(i){
  const targetVotes=totals.get(target)?.count||0;
  const chosen=targetVotes>=profile.correctVotes?target:[...totals].sort((a,b)=>b[1].count-a[1].count||b[1].weight-a[1].weight)[0][0];
  const n=timelineNotes[i],delta=((chosen-n.midi+6)%12+12)%12-6;
- timelineVerdicts[i]=delta===0?'ok':delta<0?'up':'down';timelineJudged[i]=true;
+ timelineVerdicts[i]=delta===0?'ok':delta<0?'up':'down';timelinePlayed[i]=chosen;timelineJudged[i]=true;
  lastScoredText=pitchName(chosen)+' (target '+pitchName(n.midi)+')';updateScoredDiagnostic();paintTimeline();
 }
 function acceptPitchVote(midi,at,confidence){
@@ -798,7 +824,7 @@ function acceptPitchVote(midi,at,confidence){
 // In Listen and Repeat, only the user's response turn counts.
 function completePhraseTurn(slot){
  if(isKeyboard()&&completedKeyboardSlots.has(slot))return;
- if(slot<0||!session||!($('listen').checked||isKeyboard()))return;
+ if(slot<0||!session||false)return;
  if(activeMode==='repeat'&&slot%2===0)return;
  noteCandidates.forEach((c,i)=>{if(c&&!timelineJudged[i]&&c.votes.length)resolveCandidate(i);});
  if(isKeyboard()){
@@ -810,7 +836,7 @@ function completePhraseTurn(slot){
  const perfect=timelineNotes.length>0&&timelineNotes.every((n,i)=>timelineJudged[i]&&timelineVerdicts[i]==='ok');
  if(isSimon()){if(simonEnded)return;if(perfect){simonBest=phrase.length;autoAdvancePending=true;stopMelodyNow();playSuccessChime();$('status').textContent='Correct · '+simonBest+' notes! Adding one…';}else{finishSimonRun();}return;}
  if(phraseStats){phraseStats.attempts++;if(perfect){phraseStats.correct++;if(phraseStats.attempts===1)phraseStats.firstCorrect=true;if(phraseStats.attempts===2)phraseStats.secondTryCorrect=true;}}
- if(chordMode()){if(perfect){autoAdvancePending=true;stopMelodyNow();playSuccessChime();}return;}
+ if(masteryMode()){if(perfect){autoAdvancePending=true;stopMelodyNow();playSuccessChime();}return;}
  if($('advance').value==='auto1'||$('advance').value==='auto2'){
   if(perfect&&($('advance').value==='auto1'||phraseStats?.correct>=2)){
    autoAdvancePending=true;stopMelodyNow();playSuccessChime();
@@ -848,18 +874,18 @@ function playSuccessChime(){
  });
 }
 let pendingPhraseCounterAt=null,pendingPhraseCounterValue=null,displayedPhraseCount=null;
-function updatePhraseCounter(){const el=$('phraseCounter');if(!el)return;if(isSimon()){el.innerHTML='<span class="current">Simon Says · '+(simonSequence.length||2)+' notes</span>';return;}const limit=num('sessionLimit');el.innerHTML='<span class="current">'+(displayedPhraseCount===null?sessionPhraseCount:displayedPhraseCount)+'</span><span class="total"> of '+(limit||'∞')+'</span>';}
+function updatePhraseCounter(){const el=$('phraseCounter');if(!el)return;if(sequential()){el.textContent='Sequential Learning · '+phrase.length+' of '+fullMelody.length+' notes';return;}if(isSimon()){el.innerHTML='<span class="current">Simon Says · '+(simonSequence.length||2)+' notes</span>';return;}const limit=num('sessionLimit');el.innerHTML='<span class="current">'+(displayedPhraseCount===null?sessionPhraseCount:displayedPhraseCount)+'</span><span class="total"> of '+(limit||'∞')+'</span>';}
 function nextPhrase(continuous=false){
  // On a successful repeat, preserve the existing measure boundary rather than
  // inserting another count-in or starting a fresh beat off the groove.
  const alignedStart=continuous&&session&&ctx ? timelineStart+(timelineSlot+1)*transportSlotBeats()*beatSeconds() : null;
  completedKeyboardSlots.clear();
- if(!session)return;
- if(chordMode()){stop(true);return;}
- if(!isSimon()){const limit=num('sessionLimit');if(limit>0&&sessionPhraseCount>=limit){endLimitedSession();return;}}
+ if(!session||isSimon()&&!continuous)return;
+ if(masteryMode()){if(!continuous)return;if(!sequential()||phrase.length>=fullMelody.length){if(sessionStats)sessionStats.finished=true;stop(true);return;}}
+ if(!masteryMode()&&!isSimon()){const limit=num('sessionLimit');if(limit>0&&sessionPhraseCount>=limit){endLimitedSession();return;}}
  sessionPhraseCount++;
  stopMelodyNow();melodyStopped=false;
- finishPhraseStats();newPhraseStats();recentPhraseResults=[];autoAdvancePending=false;if(isSimon())growSimonPhrase();else makePhrase();preloadPhraseSamples();
+ finishPhraseStats();newPhraseStats();recentPhraseResults=[];autoAdvancePending=false;if(sequential())prefixMelody(phrase.length+1);else if(isSimon())growSimonPhrase();else makePhrase();preloadPhraseSamples();
  if(session){
   if(alignedStart!==null){
    // The next computer turn begins on beat 1 immediately after the completed
@@ -882,12 +908,22 @@ function nextPhrase(continuous=false){
  $('status').textContent=isSimon()?'Simon Says · '+simonSequence.length+' notes · listen, then repeat':(continuous?'New phrase · on the next beat 1':'New phrase ready · count-in');
 }
 function paintTimeline(){
- const study=$('timelineView').value==='study';
- const hideListen=!study&&session&&activeMode==='repeat'&&(timelineSlot<0||timelineSlot%2===0);
+ const display=$('noteDisplay').value;
+ const userTurn=session&&activeMode==='repeat'&&timelineSlot>=0&&timelineSlot%2===1;
+ const computerTurn=session&&activeMode==='repeat'&&timelineSlot>=0&&timelineSlot%2===0;
+ // Never show the target as an answer key during the user's response.
+ // The recorded pitch comes from the microphone detector or keyboard tap.
+ const showTarget=display==='both'&&computerTurn;
+ const showPlayed=display!=='off'&&userTurn;
+ const beatNow=ctx&&session?(ctx.currentTime-timelineStart)/beatSeconds()%transportSlotBeats():-1;
  timelineNotes.forEach((item,i)=>{
-  const v=hideListen?null:timelineVerdicts[i];
-  item.nodes.forEach(n=>{n.className='tnote'+(study&&session&&timelineSlot>=0&&(activeMode==='loop'||(activeMode==='repeat'&&timelineSlot%2===0))&&timelineNotes[i].start<=(((ctx?.currentTime||0)-timelineStart)/beatSeconds()%transportSlotBeats())&&timelineNotes[i].end>(((ctx?.currentTime||0)-timelineStart)/beatSeconds()%transportSlotBeats())?' melody-current':'')+(v==='ok'?' ok':v==='up'||v==='down'?' wrong':v==='?'?' miss':study?' target':'');
-   n.textContent=hideListen?'—':v==='ok'?noteLabel(item.midi):v==='up'?'↑':v==='down'?'↓':v==='?'?'?':study?noteLabel(item.midi):'—';});
+  const played=showPlayed?timelinePlayed[i]:null;
+  const verdict=showPlayed?timelineVerdicts[i]:null;
+  const targetActive=showTarget&&item.start<=beatNow&&item.end>beatNow;
+  item.nodes.forEach(n=>{
+   n.className='tnote'+(targetActive?' melody-current':'')+(verdict==='ok'?' ok':verdict==='up'||verdict==='down'?' wrong':verdict==='?'?' miss':showTarget?' target':'');
+   n.textContent=showTarget?noteLabel(item.midi):verdict==='up'?'↑':verdict==='down'?'↓':verdict==='ok'&&played!==null?noteLabel(played):verdict==='?'?'?':'—';
+  });
  });
 }
 function timelineClock(){
@@ -901,12 +937,11 @@ function timelineClock(){
  const beat=elapsed>=0?((elapsed%transportSlotBeats())+transportSlotBeats())%transportSlotBeats():-1;
  if(slot!==timelineSlot && !(timelineSlot===slot+1 && (timelineSlot*transportSlotBeats()-elapsed)*bps<=SCORING_HALF_WINDOW*bps+0.001)){
   if(timelineSlot>=0)completePhraseTurn(timelineSlot);
-  if(chordMode()&&autoAdvancePending){if(sessionStats)sessionStats.finished=true;stop(true);return;}
   if(autoAdvancePending){nextPhrase(true);return;}
   timelineSlot=slot;resetTimeline();paintTimeline();
  }
  updateSimonCountdown(slot,beat);
- if($('timelineView').value==='study')paintTimeline();
+ if($('noteDisplay').value!=='off')paintTimeline();
  const currentBeat=Math.floor(beat);
  timelineCells.forEach((cell,i)=>cell.classList.toggle('active',i===currentBeat));
  const active=timelineNotes.findIndex(n=>beat>=n.start&&beat<n.end);
@@ -929,7 +964,7 @@ function timelineClock(){
 }
 function scorePitch(midi, observedAt, confidence){acceptPitchVote(midi,observedAt,confidence);}
 $('timelineNotation').addEventListener('change',paintTimeline);
-$('timelineView').addEventListener('change',paintTimeline);
+
 function scheduler(){
  if(!session||paused||!ctx)return;
  const bps=beatSeconds();
@@ -951,13 +986,13 @@ function scheduler(){
   const slotBeat=inCount?0:((beat%transportSlotBeats())+transportSlotBeats())%transportSlotBeats();
   if(chordMode()&&!inCount)playTrainingChord(when,slotBeat);
   if(!inCount&&slotBeat===0){
-   if(pendingMode){activeMode=isSimon()?'repeat':pendingMode;pendingMode=null;}
+   if(pendingMode){activeMode='repeat';pendingMode=null;}
    if(slot!==0&&!melodyStopped&&(activeMode==='loop'||(activeMode==='repeat'&&slot%2===0)))playPhrase(when);
    $('status').textContent=melodyStopped?'Metronome only':(activeMode==='repeat'?(slot%2===0?'Listen · melody':'Repeat · your turn'):'Play Along')+' · '+num('tempo')+' BPM';
   }
   if(isSimon()&&!inCount&&slot%2===0&&slotBeat>0&&slotBeat<phraseBeats*SIMON_LISTEN_REPETITIONS&&slotBeat%phraseBeats===0&&!melodyStopped)playPhrase(when);
   if((isSimon()||importedMode())&&!inCount&&slot%2===0&&slotBeat===phraseBeats*(importedMode()?1:SIMON_LISTEN_REPETITIONS))$('status').textContent='Get ready · count in '+num('meter')+' beats · then your turn';
-  if(importedMode()&&!inCount)playAccompaniment(when,slotBeat);else if(!importedMode())scheduleBeatSound(when,tickIndex,inCount,slot,slotBeat,bps);else click(when,tickIndex%num('meter')===0);
+  if(chordMode()&&inCount)click(when,tickIndex%4===0);else if(importedMode()&&!inCount)playAccompaniment(when,slotBeat);else if(!importedMode())scheduleBeatSound(when,tickIndex,inCount,slot,slotBeat,bps);else click(when,tickIndex%num('meter')===0);
   tickIndex++;
  }
  nextTick=transportOrigin+tickIndex*bps;
@@ -1215,10 +1250,11 @@ async function prepareSessionForCalibration(){
   startupStage('4/6 · Preparing phrase and samples');
   await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   recentPhraseResults=[];autoAdvancePending=false;sessionPhraseCount=1;displayedPhraseCount=1;pendingPhraseCounterAt=null;pendingPhraseCounterValue=null;completedKeyboardSlots.clear();updatePhraseCounter();sessionBase=null;sessionPhraseHistory.clear();
-  initAudio();makePhrase();preloadPhraseSamples();activeMode=isSimon()||importedMode()?'repeat':$('mode').value;pendingMode=null;melodyStopped=false;countBeats=num('meter');nextTick=ctx.currentTime+.1;setTransport(nextTick);
+  initAudio();makePhrase();if(sequential()){fullMelody=phrase.map(n=>({...n}));fullBeats=phraseBeats;prefixMelody(1);updatePhraseCounter();}preloadPhraseSamples();activeMode='repeat';pendingMode=null;melodyStopped=false;countBeats=num('meter');nextTick=ctx.currentTime+.1;setTransport(nextTick);
   session=true;paused=false;showTapDiagnostic('waiting for first tap');timelineEnabled=false;timelineSlot=-1;resetTimeline();if($('simonCountdown'))$('simonCountdown').hidden=true;
+  if(importedMode()&&isKeyboard())throw new Error('Imported melodies require a microphone instrument');
   const keyboard=isKeyboard(),listening=!keyboard;
-  if(listening){$('listen').checked=true;updateMicHint();}
+  if(listening)updateMicHint();
   updateLiveHeight();$('settingsPanel').classList.toggle('simon-session',isSimon()||importedMode());$('settingsPanel').classList.toggle('session-active',listening||keyboard);$('livePanel').hidden=!(listening||keyboard);
   $('liveNote').textContent='—';$('liveNote').style.opacity='1';$('levelFill').style.width='0';$('levelText').textContent='Input level: —';lastDetectedAt=0;$('liveDetails').textContent='Play a single note on your instrument';
   $('startbtn').classList.add('playing');$('stopall').classList.add('playing');
@@ -1239,6 +1275,8 @@ async function prepareSessionForCalibration(){
  }catch(e){sessionPrepared=false;reportStartupError(stage,e);return false;}
 }
 async function startWithWarmup(reuse=false){
+ if(document.body.classList.contains('mode-imported')&&!importedMode()){alert('Import a melody JSON file before starting lick practice.');return;}
+ if(document.body.classList.contains('mode-imported')&&isKeyboard()){alert('Imported licks require a microphone instrument.');return;}
  if($('beatSound').value==='drums'&&ctx)await loadDrumKit();
  if(startupInProgress)return;
  if(session)stop(false);
@@ -1256,16 +1294,13 @@ async function startWithWarmup(reuse=false){
  }
 }
 $('startbtn').onclick=()=>{void startWithWarmup(false);};
-$('gameMode').onchange=()=>{if(session)stop(false);syncChordUI();if(chordMode())openChordSetup();};$('chordSetup').onclick=openChordSetup;
-$('chordBars').onchange=()=>{chordPrefs.bars=Number($('chordBars').value);saveChordPrefs();drawChordSetup();};$('chordFirst').onchange=()=>{chordPrefs.first=$('chordFirst').value;saveChordPrefs();};$('chordShow').onchange=()=>{chordPrefs.show=$('chordShow').checked;saveChordPrefs();drawChordSetup();};$('chordSave').onclick=()=>{saveChordPrefs();$('chordDialog').close();};$('chordvol').oninput=()=>{$('chordval').textContent=$('chordvol').value;};$('chordval').textContent=$('chordvol').value;syncChordUI();
-
 $('calibrationTap').addEventListener('pointerdown',e=>{if(e.isPrimary===false||!isKeyboard())return;if(calibration?.running&&ctx)recordCalibrationTap(ctx.currentTime);});
-window.addEventListener('resize',()=>{if(session&&($('listen').checked||isKeyboard()))updateLiveHeight();layoutTimeline()});
+window.addEventListener('resize',()=>{if(session)updateLiveHeight();layoutTimeline()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session)requestWakeLock();});
-$('advance').addEventListener('change',()=>{recentPhraseResults=[];if($('advance').value!=='manual'&&!$('listen').checked&&!isKeyboard())$('status').textContent='Automatic advancement requires Listen to My Playing';});
+$('advance').addEventListener('change',()=>{recentPhraseResults=[];});
 $('appInstrument').addEventListener('change',()=>{if(ctx)preloadPhraseSamples();});
 function isKeyboard(){return $('instrument').value==='On-Screen Keyboard';}
-function updateKeyboardUI(){const active=isKeyboard();$('keyboardRow').hidden=!active;$('micSetting').hidden=active;if(active){$('listen').checked=false;updateMicHint();}if(session){$('settingsPanel').classList.toggle('session-active',active||$('listen').checked);$('livePanel').hidden=!(active||$('listen').checked);}}
+function updateKeyboardUI(){const active=isKeyboard();$('keyboardRow').hidden=!active;$('micSetting').hidden=active;updateMicHint();if(session){$('settingsPanel').classList.toggle('session-active',true);$('livePanel').hidden=!(true);}}
 $('instrument').addEventListener('change',updateKeyboardUI);updateKeyboardUI();
 function keyboardBase(){
  const root=phraseRoot();
@@ -1313,7 +1348,7 @@ function tapDegree(degree){
   // the display clock, which must stay tied to the scheduled music.
   if(m.slot===timelineSlot+1){
    if(timelineSlot>=0)completePhraseTurn(timelineSlot);
-   if(autoAdvancePending){if(chordMode()){if(sessionStats)sessionStats.finished=true;stop(true);}return;}
+   if(autoAdvancePending){if(masteryMode())nextPhrase(true);return;}
    timelineSlot=m.slot;resetTimeline();paintTimeline();
   }else{showTapDiagnostic(raw+' · phrase transition');return;}
  }
@@ -1322,7 +1357,7 @@ function tapDegree(degree){
  clearTimeout(keyboardTapFlashTimer);
  keyboardTapFlashTimer=setTimeout(()=>timelineCells.forEach(node=>node.classList.remove('tap-received')),230);
  const delta=midi-timelineNotes[i].midi;
- timelineVerdicts[i]=delta===0?'ok':delta<0?'up':'down';timelineJudged[i]=true;
+ timelineVerdicts[i]=delta===0?'ok':delta<0?'up':'down';timelinePlayed[i]=midi;timelineJudged[i]=true;
  showTapDiagnostic(raw+' · slot '+(m.slot+1)+' · box '+(cell+1)+' · '+Math.round(m.delta*beatSeconds()*1000)+'ms · '+(delta===0?'correct':delta<0?'play higher':'play lower'));
  lastScoredText=pitchName(midi)+' (target '+pitchName(timelineNotes[i].midi)+')';updateScoredDiagnostic();paintTimeline();
 }
@@ -1345,9 +1380,9 @@ for(const button of document.querySelectorAll('.degree-key')){
 $('aboutVersion').addEventListener('click',()=>{const d=$('aboutDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');});
 $('closeAbout').addEventListener('click',()=>$('aboutDialog').close());
 $('sessionLimit').addEventListener('change',updatePhraseCounter);
-$('count').addEventListener('change',()=>{$('next').disabled=isSimon();if(isSimon()){$('mode').value='repeat';$('mode').disabled=true;$('advance').disabled=true;$('sessionLimit').disabled=true;}else{$('mode').disabled=false;$('advance').disabled=false;$('sessionLimit').disabled=false;}updatePhraseCounter();});
+$('count').addEventListener('change',()=>{$('next').disabled=isSimon()||masteryMode();if(isSimon()){$('mode').value='repeat';$('mode').disabled=true;$('advance').disabled=true;$('sessionLimit').disabled=true;}else{$('mode').disabled=false;$('advance').disabled=false;$('sessionLimit').disabled=false;}updatePhraseCounter();});
 $('count').dispatchEvent(new Event('change'));
-$('mode').onchange=()=>{recentPhraseResults=[];pendingMode=$('mode').value;$('status').textContent='Mode change queued: '+(pendingMode==='loop'?'Play Along':'Listen and Repeat')};
+$('mode').onchange=()=>{pendingMode='repeat'};
 $('pausebtn').onclick=async()=>{
  if(!session)return;
  paused=!paused;
@@ -1372,7 +1407,48 @@ function resyncTempo(){
  scheduler();timelineClock();
 }
 $('tempo').addEventListener('change',resyncTempo);
-$('slower').onclick=()=>{$('tempo').value=clamp(num('tempo')-5,30,180);$('tempoval').textContent=$('tempo').value;saveSettings();resyncTempo()};$('faster').onclick=()=>{$('tempo').value=clamp(num('tempo')+5,40,180);$('tempoval').textContent=$('tempo').value;saveSettings();resyncTempo()};
+$('slower').onclick=()=>{$('tempo').value=clamp(num('tempo')-5,30,130);$('tempoval').textContent=$('tempo').value;saveSettings();resyncTempo()};$('faster').onclick=()=>{$('tempo').value=clamp(num('tempo')+5,30,130);$('tempoval').textContent=$('tempo').value;saveSettings();resyncTempo()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+// v4.9.39: Practice selection and mode-specific configuration.
+(function(){
+ const rows=[...document.querySelectorAll('#settingsPanel>.settings-row')];
+ const keyRow=$('key').closest('.settings-row'),meterRow=$('meter').closest('.settings-row'),phraseRow=$('count').closest('.settings-row'),beatRow=$('beatSound').closest('.settings-row');
+ keyRow.id='generatedSettingsOne';meterRow.id='generatedSettingsTwo';phraseRow.id='generatedSettingsThree';beatRow.id='beatSettingsRow';
+ function choose(which){
+  if(session){alert('End your session before changing practice type.');return;}
+  document.body.classList.remove('mode-unselected','mode-generated','mode-imported','mode-chord');
+  document.body.classList.add('mode-'+which);
+ $('practiceStyle').options[1].textContent=which==='generated'?'Simon Says':'Sequential Learning';
+ try{$('practiceStyle').value=localStorage.getItem('kp-style-'+which)||'repeat';}catch(e){$('practiceStyle').value='repeat';}
+ syncChordUI();syncStyle();
+  $('modeLanding').hidden=true;$('mode').value='repeat';
+  if(which==='imported'){
+   if(isKeyboard())$('instrument').value='Mandolin';
+   updateMicHint();
+   $('status').textContent=importedMode()?'Imported melody ready':'Import a melody JSON file to begin';
+   if(!importedMode())$('melodyFile').click();
+  }else{
+   if(importedMelody)$('clearMelody').click();
+   $('status').textContent='Ready · '+$('practiceStyle').selectedOptions[0].textContent;
+  }
+  saveSettings();
+ }
+ function syncStyle(){const fixed=isSimon()||masteryMode();$('next').disabled=fixed;$('advance').disabled=fixed;$('sessionLimit').disabled=fixed;updatePhraseCounter();}
+ $('practiceStyle').onchange=()=>{const which=chordMode()?'chord':document.body.classList.contains('mode-imported')?'imported':'generated';try{localStorage.setItem('kp-style-'+which,$('practiceStyle').value);}catch(e){}syncStyle();};
+ $('chooseChord').onclick=()=>{choose('chord');openChordSetup();};
+ $('chordSetup').onclick=openChordSetup;
+ $('chordBars').onchange=()=>{chordPrefs.bars=Number($('chordBars').value);saveChordPrefs();drawChordSetup();};$('chordFirst').onchange=()=>{chordPrefs.first=$('chordFirst').value;saveChordPrefs();};$('chordShow').onchange=()=>{chordPrefs.show=$('chordShow').checked;saveChordPrefs();drawChordSetup();};$('chordSave').onclick=()=>{saveChordPrefs();$('chordDialog').close();};$('chordvol').oninput=()=>{$('chordval').textContent=$('chordvol').value;};$('chordval').textContent=$('chordvol').value;syncChordUI();
+ $('chooseGenerated').onclick=()=>choose('generated');
+ $('chooseImported').onclick=()=>choose('imported');
+
+ $('instrument').addEventListener('change',()=>{if(document.body.classList.contains('mode-imported')&&isKeyboard()){$('instrument').value='Mandolin';alert('Imported lick practice uses the microphone.');}});
+ if(num('tempo')>130||num('tempo')<30){$('tempo').value=String(clamp(num('tempo'),30,130));$('tempoval').textContent=$('tempo').value;saveSettings();}
+ // Show Notes is restored from saved settings; the HTML option order supplies the first-run default.
+ // Keep the original default of 'both' when no preference has been saved.
+ try{const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');if(saved.noteDisplay===undefined)$('noteDisplay').value=saved.preSessionView==='practice'?'user':'both';}catch(e){$('noteDisplay').value='both';}
+ $('noteDisplay').addEventListener('change',()=>{paintTimeline();});
+ $('mode').value='repeat';
+})();
 </script></body></html>
